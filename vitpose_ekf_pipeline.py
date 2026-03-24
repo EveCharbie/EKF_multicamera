@@ -41,13 +41,14 @@ try:
 except ImportError:  # pragma: no cover - optional but useful for distortion-aware projection
     cv2 = None
 
+current_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 DEFAULT_CALIB = Path("inputs/Calib.toml")
 DEFAULT_KEYPOINTS = Path("inputs/1_partie_0429_keypoints.json")
-LOCAL_BIOBUDDY = Path("/Users/mickaelbegon/Documents/GIT/biobuddy")
-LOCAL_MPLCONFIG = Path("/Users/mickaelbegon/Documents/Playground/.cache/matplotlib")
-LOCAL_MPLCONFIG.mkdir(parents=True, exist_ok=True)
-os.environ.setdefault("MPLCONFIGDIR", str(LOCAL_MPLCONFIG))
+LOCAL_BIOBUDDY = Path(f"{current_path}/../biobuddy")
+# LOCAL_MPLCONFIG = Path(f"/Users/mickaelbegon/Documents/Playground/.cache/matplotlib")
+# LOCAL_MPLCONFIG.mkdir(parents=True, exist_ok=True)
+# os.environ.setdefault("MPLCONFIGDIR", str(LOCAL_MPLCONFIG))
 DEFAULT_CAMERA_FPS = 120.0
 DEFAULT_REPROJECTION_THRESHOLD_PX = 15.0
 DEFAULT_EPIPOLAR_THRESHOLD_PX = 15.0
@@ -444,8 +445,8 @@ def filter_pose_keypoints(
 
 def ensure_local_imports() -> None:
     """Configure un cache Matplotlib local et rend le checkout `biobuddy` importable."""
-    LOCAL_MPLCONFIG.mkdir(parents=True, exist_ok=True)
-    os.environ.setdefault("MPLCONFIGDIR", str(LOCAL_MPLCONFIG))
+    # LOCAL_MPLCONFIG.mkdir(parents=True, exist_ok=True)
+    # os.environ.setdefault("MPLCONFIGDIR", str(LOCAL_MPLCONFIG))
     if str(LOCAL_BIOBUDDY) not in sys.path:
         sys.path.insert(0, str(LOCAL_BIOBUDDY))
 
